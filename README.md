@@ -5,6 +5,11 @@ Four fixed **anchor** boards around the room measure their distance to the rover
 
 <p align="center"><img src="images/photo-arena.jpg" width="48%"> <img src="images/ui-drive.jpg" width="48%"></p>
 
+## Demo
+
+[Watch the demo video](sha256:39dd3e36aaf34e20380a270bb377f7788c78825828818e1d1bd6ecdd40e2cebb)
+
+
 * **Hardware:** 5 × ESP32-S3 + DW3000 UWB boards (1 rover "tag" + 4 anchors), MPU6050 gyro, motor driver, 4WD chassis.
 * **Software:** two Arduino sketches (anchor and rover). The rover hosts the web page by itself.
 * **You will need:** about 2 to 3 hours the first time, a computer, a USB data cable and basic soldering or jumper wires.
