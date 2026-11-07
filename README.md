@@ -8,7 +8,8 @@ Four fixed **anchor** boards around the room measure their distance to the rover
 ## Demo
 
 
-https://github.com/user-attachments/assets/0fb40ea1-f6ac-4006-a763-098a339b1bd2
+https://github.com/user-attachments/assets/4bf764b6-b0f0-4dce-bab4-6fbaf618586c
+
 
 
 [Watch the demo video](https://github.com/vnitrnd/Ultrawideband-UWB-Ranging-Based-Rover-Navigation./releases/download/v1.0/Demo.Video.mp4)
