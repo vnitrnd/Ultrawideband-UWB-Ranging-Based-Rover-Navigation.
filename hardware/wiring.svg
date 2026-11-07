@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1190" viewBox="0 0 1900 1190" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1900" height="1190" fill="#f8fafc"/>
+<text x="40" y="50" font-size="34" font-weight="bold" fill="#1d4ed8" text-anchor="start">Rover (tag) wiring diagram</text>
+<text x="40" y="82" font-size="19" font-weight="normal" fill="#475569" text-anchor="start">Pin numbers are ESP32-S3 GPIO numbers (see Table 1). All grounds are joined together.</text>
+<rect x="640" y="110" width="400" height="120" rx="10" fill="#eef2ff" stroke="#334" stroke-width="3"/>
+<text x="840" y="150" font-size="21" font-weight="bold" fill="#1f2937" text-anchor="middle">MPU6050 (GY-521) gyro, I2C 0x68</text>
+<text x="840" y="180" font-size="17" font-weight="normal" fill="#475569" text-anchor="middle">mount flat, chip face up, away from motors</text>
+<circle cx="700" cy="230" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="700" y="215" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle">VCC</text>
+<path d="M700,230 V300" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="300" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="708" y="268" font-size="15" font-weight="bold" fill="#d32f2f" text-anchor="start">3V3</text>
+<circle cx="770" cy="230" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="770" y="215" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle">GND</text>
+<path d="M770,230 V300" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="770" cy="300" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="778" y="268" font-size="15" font-weight="bold" fill="#222" text-anchor="start">GND</text>
+<circle cx="840" cy="230" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="840" y="215" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle">SDA</text>
+<path d="M840,230 V300" fill="none" stroke="#ef6c00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="840" cy="300" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="848" y="268" font-size="15" font-weight="bold" fill="#ef6c00" text-anchor="start">IO 41</text>
+<circle cx="910" cy="230" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="910" y="215" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle">SCL</text>
+<path d="M910,230 V300" fill="none" stroke="#ef6c00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="910" cy="300" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="918" y="268" font-size="15" font-weight="bold" fill="#ef6c00" text-anchor="start">IO 42</text>
+<circle cx="980" cy="230" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="980" y="215" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle">AD0</text>
+<path d="M980,230 V300" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="980" cy="300" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="988" y="268" font-size="15" font-weight="bold" fill="#1565c0" text-anchor="start">IO 40</text>
+<rect x="620" y="300" width="440" height="500" rx="14" fill="#ecfdf5" stroke="#047857" stroke-width="4"/>
+<text x="840" y="338" font-size="25" font-weight="bold" fill="#065f46" text-anchor="middle">ESP32-S3 + UWB board</text>
+<text x="840" y="364" font-size="18" font-weight="normal" fill="#065f46" text-anchor="middle">Makerfabs MaUWB DW3000</text>
+<rect x="650" y="385" width="340" height="55" rx="6" fill="#fff" stroke="#6b7280" stroke-width="2"/>
+<text x="820" y="410" font-size="16" font-weight="normal" fill="#1f2937" text-anchor="middle">OLED (on board): SDA 39 / SCL 38</text>
+<text x="820" y="431" font-size="14" font-weight="normal" fill="#64748b" text-anchor="middle">no wiring needed</text>
+<rect x="650" y="452" width="340" height="55" rx="6" fill="#fff" stroke="#6b7280" stroke-width="2"/>
+<text x="820" y="477" font-size="16" font-weight="normal" fill="#1f2937" text-anchor="middle">UWB chip: UART RX 18 / TX 17, RST 16</text>
+<text x="820" y="498" font-size="14" font-weight="normal" fill="#64748b" text-anchor="middle">on board, no wiring needed</text>
+<circle cx="620" cy="630" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="640" y="636" font-size="17" font-weight="bold" fill="#065f46" text-anchor="start">USB-C (5 V in)</text>
+<rect x="1330" y="500" width="230" height="300" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="3"/>
+<text x="1445" y="470" font-size="22" font-weight="bold" fill="#9a3412" text-anchor="middle">Motor driver</text>
+<text x="1445" y="492" font-size="16" font-weight="normal" fill="#475569" text-anchor="middle">L298N or TB6612FNG</text>
+<circle cx="1060" cy="530" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1050" y="535" font-size="16" font-weight="bold" fill="#1565c0" text-anchor="end">GPIO 5</text>
+<path d="M1060,530 H1330" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1330" cy="530" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1342" y="535" font-size="16" font-weight="bold" fill="#1f2937" text-anchor="start">IN1</text>
+<circle cx="1060" cy="575" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1050" y="580" font-size="16" font-weight="bold" fill="#1565c0" text-anchor="end">GPIO 6</text>
+<path d="M1060,575 H1330" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1330" cy="575" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1342" y="580" font-size="16" font-weight="bold" fill="#1f2937" text-anchor="start">IN2</text>
+<circle cx="1060" cy="620" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1050" y="625" font-size="16" font-weight="bold" fill="#2e7d32" text-anchor="end">GPIO 7</text>
+<path d="M1060,620 H1330" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1330" cy="620" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1342" y="625" font-size="16" font-weight="bold" fill="#1f2937" text-anchor="start">ENA / PWMA</text>
+<circle cx="1060" cy="665" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1050" y="670" font-size="16" font-weight="bold" fill="#1565c0" text-anchor="end">GPIO 8</text>
+<path d="M1060,665 H1330" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1330" cy="665" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1342" y="670" font-size="16" font-weight="bold" fill="#1f2937" text-anchor="start">IN3</text>
+<circle cx="1060" cy="710" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1050" y="715" font-size="16" font-weight="bold" fill="#1565c0" text-anchor="end">GPIO 9</text>
+<path d="M1060,710 H1330" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1330" cy="710" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1342" y="715" font-size="16" font-weight="bold" fill="#1f2937" text-anchor="start">IN4</text>
+<circle cx="1060" cy="755" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1050" y="760" font-size="16" font-weight="bold" fill="#2e7d32" text-anchor="end">GPIO 10</text>
+<path d="M1060,755 H1330" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1330" cy="755" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1342" y="760" font-size="16" font-weight="bold" fill="#1f2937" text-anchor="start">ENB / PWMB</text>
+<text x="1195" y="510" font-size="15" font-weight="normal" fill="#64748b" text-anchor="middle">left side</text>
+<text x="1195" y="645" font-size="1" font-weight="normal" fill="#1f2937" text-anchor="middle"></text>
+<text x="1195" y="688" font-size="15" font-weight="normal" fill="#64748b" text-anchor="middle">right side</text>
+<circle cx="1560" cy="540" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1548" y="545" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="end">OUT1</text>
+<path d="M1560,540 H1640" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1560" cy="580" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1548" y="585" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="end">OUT2</text>
+<path d="M1560,580 H1640" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1560" cy="700" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1548" y="705" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="end">OUT3</text>
+<path d="M1560,700 H1640" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1560" cy="740" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1548" y="745" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="end">OUT4</text>
+<path d="M1560,740 H1640" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1640" y="500" width="220" height="120" rx="10" fill="#f1f5f9" stroke="#334" stroke-width="3"/>
+<text x="1750" y="548" font-size="20" font-weight="bold" fill="#1f2937" text-anchor="middle">LEFT motors</text>
+<text x="1750" y="576" font-size="16" font-weight="normal" fill="#475569" text-anchor="middle">2 wheels, in parallel</text>
+<rect x="1640" y="660" width="220" height="120" rx="10" fill="#f1f5f9" stroke="#334" stroke-width="3"/>
+<text x="1750" y="708" font-size="20" font-weight="bold" fill="#1f2937" text-anchor="middle">RIGHT motors</text>
+<text x="1750" y="736" font-size="16" font-weight="normal" fill="#475569" text-anchor="middle">2 wheels, in parallel</text>
+<circle cx="1400" cy="800" r="6" fill="#d32f2f" stroke="#333" stroke-width="1.5"/>
+<text x="1400" y="785" font-size="15" font-weight="bold" fill="#d32f2f" text-anchor="middle">VM</text>
+<circle cx="1480" cy="800" r="6" fill="#222" stroke="#333" stroke-width="1.5"/>
+<text x="1480" y="785" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">GND</text>
+<rect x="40" y="860" width="180" height="240" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="3"/>
+<text x="130" y="905" font-size="21" font-weight="bold" fill="#854d0e" text-anchor="middle">Battery pack</text>
+<text x="130" y="935" font-size="17" font-weight="normal" fill="#1f2937" text-anchor="middle">4 Li-ion cells</text>
+<text x="130" y="958" font-size="17" font-weight="normal" fill="#1f2937" text-anchor="middle">in series (4S)</text>
+<text x="130" y="981" font-size="17" font-weight="normal" fill="#1f2937" text-anchor="middle">12.6 - 16.8 V</text>
+<circle cx="220" cy="900" r="6" fill="#d32f2f" stroke="#333" stroke-width="1.5"/>
+<text x="236" y="891" font-size="22" font-weight="bold" fill="#d32f2f" text-anchor="middle">+</text>
+<circle cx="220" cy="1060" r="6" fill="#222" stroke="#333" stroke-width="1.5"/>
+<text x="236" y="1052" font-size="30" font-weight="bold" fill="#222" text-anchor="middle">-</text>
+<rect x="250" y="880" width="120" height="40" rx="6" fill="#fff" stroke="#6b7280" stroke-width="2"/>
+<text x="310" y="906" font-size="16" font-weight="normal" fill="#1f2937" text-anchor="middle">switch + fuse</text>
+<path d="M220,900 H250" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M370,900 H1400 V800" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M220,1060 H1480 V800" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="240" y="560" width="300" height="140" rx="10" fill="#eef2ff" stroke="#334" stroke-width="3"/>
+<text x="390" y="598" font-size="20" font-weight="bold" fill="#1f2937" text-anchor="middle">Buck converter XY-3606</text>
+<text x="390" y="626" font-size="16" font-weight="normal" fill="#475569" text-anchor="middle">battery in  ->  5 V USB-A out</text>
+<circle cx="400" cy="700" r="6" fill="#d32f2f" stroke="#333" stroke-width="1.5"/>
+<text x="400" y="688" font-size="14" font-weight="bold" fill="#d32f2f" text-anchor="middle">IN+</text>
+<circle cx="470" cy="700" r="6" fill="#222" stroke="#333" stroke-width="1.5"/>
+<text x="470" y="688" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">IN-</text>
+<path d="M400,700 V900" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="400" cy="900" r="6" fill="#d32f2f"/>
+<path d="M470,700 V892 a8,8 0 0 1 0,16 V1060" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="470" cy="1060" r="6" fill="#222"/>
+<circle cx="540" cy="630" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<path d="M540,630 H620" fill="none" stroke="#d32f2f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="580" y="615" font-size="15" font-weight="bold" fill="#334" text-anchor="middle">USB</text>
+<text x="580" y="652" font-size="15" font-weight="bold" fill="#334" text-anchor="middle">cable</text>
+<text x="1110" y="870" font-size="19" font-weight="bold" fill="#7c2d12" text-anchor="middle">Battery monitor</text>
+<circle cx="1110" cy="900" r="6" fill="#d32f2f"/>
+<path d="M1110,900 V915" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1094" y="915" width="32" height="45" rx="4" fill="#fff" stroke="#334" stroke-width="2"/>
+<text x="1136" y="943" font-size="16" font-weight="normal" fill="#1f2937" text-anchor="start">R1 100 k</text>
+<path d="M1110,960 V985" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1110" cy="985" r="6" fill="#1565c0"/>
+<path d="M1110,985 V1010" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1094" y="1010" width="32" height="40" rx="4" fill="#fff" stroke="#334" stroke-width="2"/>
+<text x="1136" y="1036" font-size="16" font-weight="normal" fill="#1f2937" text-anchor="start">R2 20 k</text>
+<path d="M1110,1050 V1060" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1110" cy="1060" r="6" fill="#222"/>
+<path d="M1110,985 H1210" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1210,985 V1012" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1194,1012 H1226 M1194,1024 H1226" stroke="#334" stroke-width="4"/>
+<path d="M1210,1024 V1060" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1210" cy="1060" r="6" fill="#222"/>
+<text x="1236" y="1022" font-size="16" font-weight="normal" fill="#1f2937" text-anchor="start">C 100 nF</text>
+<text x="1860" y="1100" font-size="14" font-weight="normal" fill="#64748b" text-anchor="end">IO = GPIO number</text>
+<circle cx="1000" cy="800" r="6" fill="#b45309" stroke="#333" stroke-width="1.5"/>
+<text x="1000" y="818" font-size="15" font-weight="bold" fill="#1565c0" text-anchor="middle">GPIO 4</text>
+<path d="M1000,800 V892 a8,8 0 0 1 0,16 V985 H1110" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1100" y="110" width="760" height="190" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1120" y="145" font-size="19" font-weight="bold" fill="#1f2937" text-anchor="start">Colour code</text>
+<path d="M1120,170 H1168" fill="none" stroke="#d32f2f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1180" y="175" font-size="16" font-weight="normal" fill="#1f2937" text-anchor="start">+ power (battery / 3.3 V / motor output)</text>
+<path d="M1120,196 H1168" fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1180" y="201" font-size="16" font-weight="normal" fill="#1f2937" text-anchor="start">ground - all grounds joined (battery -, buck, board, MPU, driver)</text>
+<path d="M1120,222 H1168" fill="none" stroke="#1565c0" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1180" y="227" font-size="16" font-weight="normal" fill="#1f2937" text-anchor="start">digital signal</text>
+<path d="M1120,248 H1168" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1180" y="253" font-size="16" font-weight="normal" fill="#1f2937" text-anchor="start">PWM (speed) signal</text>
+<path d="M1120,274 H1168" fill="none" stroke="#ef6c00" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1180" y="279" font-size="16" font-weight="normal" fill="#1f2937" text-anchor="start">I2C (SDA / SCL) to the gyro</text>
+<text x="40" y="1140" font-size="19" font-weight="bold" fill="#0f766e" text-anchor="start">Anchors (4 boards): no wiring at all. Power each one over USB-C (power bank or 5 V adapter). Their screen and UWB chip are already on the board.</text>
+<text x="40" y="1170" font-size="18" font-weight="normal" fill="#b91c1c" text-anchor="start">Check the buck output reads 5 V with a meter BEFORE plugging it into the board. Switch off while wiring.</text>
+</svg>

@@ -1,0 +1,9 @@
+# build output of the installer scripts (contains your WiFi password!)
+scripts/build/
+scripts/bin/
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz

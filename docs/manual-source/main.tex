@@ -1,0 +1,881 @@
+% =====================================================================
+% UWB Rover Navigation - User Manual (first-time operator)
+% Compile with pdfLaTeX (Overleaf default). Put the images in a folder called "figs".
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.2cm,top=2.4cm,bottom=2.2cm]{geometry}
+\usepackage{graphicx,xcolor,float,amssymb,booktabs,tabularx,array,enumitem,fancyhdr,titlesec,caption,subcaption}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{listings,pdflscape}
+\usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{accent}{HTML}{1D4ED8}
+\definecolor{okc}{HTML}{15803D}
+\definecolor{warnc}{HTML}{B45309}
+\definecolor{badc}{HTML}{B91C1C}
+\definecolor{soft}{HTML}{F3F4F6}
+
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\emergencystretch=3em\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.15}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small UWB Rover Navigation}\fancyhead[R]{\small User Manual}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+
+% names of buttons and screen texts
+\DeclareRobustCommand{\ui}[1]{{\setlength{\fboxsep}{1.6pt}\fcolorbox{ink!60}{soft}{\small\sffamily\bfseries\color{ink}#1}}}
+\newcommand{\say}[1]{``\textit{#1}''}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\chk}{$\square$\ }
+
+% coloured boxes
+\newtcolorbox{tip}{colback=okc!7,colframe=okc!70!black,fonttitle=\bfseries,title=Tip,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{warn}{colback=badc!6,colframe=badc,fonttitle=\bfseries,title=Safety,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{note}{colback=accent!6,colframe=accent,fonttitle=\bfseries,title=Note,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{goal}[1]{colback=soft,colframe=ink!50,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,title={#1},fonttitle=\bfseries\small}
+
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,backgroundcolor=\color{soft},rulecolor=\color{ink!30},columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true,aboveskip=6pt,belowskip=6pt}
+\newcommand{\pic}[3]{\IfFileExists{figs/#1}{\includegraphics[width=#2]{figs/#1}}{\fbox{\parbox[c][3cm][c]{#2}{\centering\small\color{gray}add \texttt{figs/#1}\\#3}}}}
+
+\begin{document}
+
+% ------------------------------------------------------------ cover
+
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+
+{\Huge\bfseries\color{accent} UWB Rover Navigation\par}
+\vspace{6pt}
+
+{\LARGE User Manual\par}
+\vspace{10pt}
+
+{\large For first-time users: download the code, wire and load
+the rover, then set up the anchors, click a point on the map
+and watch it drive there.\par}
+
+\vspace{0.8cm}
+
+\pic{photo-rover-side.jpg}{0.62\linewidth}{the rover}\par
+
+\vspace{0.8cm}
+
+% Project guidance and student details
+{\large\bfseries Submitted by\par}
+\vspace{4pt}
+{\large Bhaavesh Vivek Shah\par}
+{\large Pakeeru Prathibha Devi\par}
+
+\vspace{0.5cm}
+
+{\large\bfseries Under the Guidance of\par}
+\vspace{4pt}
+{\large Prof. Dr. Ankit Bhurane\par}
+% Add more student names if required
+
+\vspace{0.7cm}
+
+\begin{tcolorbox}[
+    width=0.82\linewidth,
+    colback=soft,
+    colframe=ink!40,
+    arc=3pt,
+    left=10pt,
+    right=10pt
+]
+\raggedright\small
+
+\textbf{What this manual covers}\\
+
+Part A (Sections 3 to 7) builds the system once: parts,
+downloading the code from GitHub, the wiring (circuit diagram),
+loading the programs onto the boards, and a first power-up check.
+
+Part B (Sections 8 onwards) is the everyday procedure:
+a one-page quick card, placing the anchors, calibration,
+driving, and troubleshooting.
+
+You do not need any electronics knowledge to follow it.
+Words in grey boxes, like \ui{Calibration}, are the exact
+names shown on the screen.
+
+\end{tcolorbox}
+
+\vspace{0.5cm}
+
+{\small\bfseries Acknowledgement\par}
+\vspace{3pt}
+
+{\small
+We gratefully acknowledge the support and contributions
+of TeXMiN and the Department of Science and Technology (DST)
+towards this project.
+\par}
+
+\vfill
+
+{\small\color{gray}
+Describes the program
+\code{esp32s3\_rover\_web\_autodetect\_IMU} (rover) and
+\code{esp32s3\_anchor\_survey} (anchors).
+}
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+
+% ============================================================ 1
+\section{What this system does}
+The rover is a small four-wheeled robot that knows where it is inside a room and drives, in a straight line, to a point you choose on a web page.
+
+It finds its position with \textbf{four fixed boxes called anchors} (named A0, A1, A2, A3) placed around the area. Each anchor and the rover carry a radio chip (\textbf{UWB}, ``ultra-wideband'', a radio that measures distance very precisely by timing). The rover measures its distance to each anchor, about ten times per second, and works out where it is. A tiny \textbf{gyroscope} (a sensor that feels turning) tells it which way it is facing.
+
+You control everything from \textbf{a web page served by the rover itself}. You need a phone or laptop on the same WiFi network, nothing else: no app, no extra software, no internet.
+
+\begin{figure}[H]\centering
+\pic{photo-arena.jpg}{0.78\linewidth}{test area: anchor on a stand, rover on the floor}
+\caption{The set-up: anchors on stands around the floor area and the rover driving inside them.}
+\end{figure}
+
+\subsection{What the parts are}
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{0.32\linewidth}\centering\pic{photo-anchor.jpg}{0.7\linewidth}{anchor on a pole}\caption{An \textbf{anchor} (x4): UWB board in an enclosure on a stand. It only needs power.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\linewidth}\centering\pic{photo-rover-top.jpg}{\linewidth}{rover from above}\caption{The \textbf{rover}: batteries, motor driver, gyroscope and the \emph{tag} board (UWB + WiFi + screen).}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\linewidth}\centering\pic{photo-rover-front.jpg}{\linewidth}{rover from the front}\caption{Rover from the front. Keep this side clear: it drives into the space ahead.}\end{subfigure}
+\caption{The five boards: four anchors and one rover (``tag'').}
+\end{figure}
+
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.1cm}X@{}}
+\toprule
+Part & What it does for you\\ \midrule
+Anchor A0--A3 & Fixed reference points. Power them and leave them alone. Their small screen shows its name (for example \say{A0}) and \say{Total: 2}.\\
+Rover (tag) & Measures the distances, hosts the web page, drives the motors. Its small screen shows its state, its address (IP) and its X/Y position in centimetres.\\
+WiFi router & Connects your phone or laptop to the rover (2.4\,GHz only).\\
+Phone or laptop & Shows the map and the buttons.\\
+Battery pack (rover) & Powers the motors. A battery symbol on the web page shows its charge.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{What it does not do}
+\begin{itemize}
+  \item It \textbf{cannot see obstacles}. It drives the shortest straight line to the point, so the floor must be clear.
+  \item It works \textbf{inside the area surrounded by the anchors}. It refuses destinations outside.
+  \item It drives to \textbf{one point at a time} and stops there.
+\end{itemize}
+
+\begin{warn}
+The rover is a prototype with no obstacle sensors. Keep a person next to it with a hand ready for the \ui{Abort} button or the battery switch every time it moves.
+\end{warn}
+
+% ============================================================ 2
+% =====================================================================
+% PART A : BUILD AND INSTALL (do once)
+% =====================================================================
+\newpage
+\section{How to use this manual}
+The job has two parts. \textbf{Part A (Sections 3 to 7) is done once}, when you build the system. \textbf{Part B (Sections 8 onwards) is done every time} you want to drive the rover.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \tikzset{g/.style={draw=ink!70,rounded corners=4pt,minimum width=4.6cm,minimum height=1.4cm,text width=4.4cm,align=center,font=\small},
+          ar/.style={-{Stealth[length=2.5mm]},thick,ink!70}}
+ \node[g,fill=accent!8] (a) at (0,0) {\textbf{3 Get the parts}};
+ \node[g,fill=accent!8] (b) at (5.4,0) {\textbf{4 Download the code}};
+ \node[g,fill=accent!8] (c) at (10.8,0) {\textbf{5 Wire the rover}};
+ \node[g,fill=accent!8] (d) at (0,-2.2) {\textbf{6 Upload to the boards}};
+ \node[g,fill=accent!8] (e) at (5.4,-2.2) {\textbf{7 First power-up check}};
+ \node[g,fill=okc!10] (f) at (10.8,-2.2) {\textbf{8 onwards: place anchors, calibrate, drive}};
+ \draw[ar] (a)--(b); \draw[ar] (b)--(c); \draw[ar] (c.south) -- ++(0,-0.55) -| ($(d.north)+(0,0.55)$) -- (d.north);
+ \draw[ar] (d)--(e); \draw[ar] (e)--(f);
+ \node[font=\small,text=accent,anchor=west] at (-2.2,-3.55) {Blue: Part A, build and install (once, about 2 to 3 hours)};
+ \node[font=\small,text=okc,anchor=west] at (-2.2,-4.1) {Green: Part B, every time you drive};
+\end{tikzpicture}
+\caption{The whole path from a box of parts to a rover that drives where you click.}
+\end{figure}
+
+If somebody has already built and loaded the system for you, skip to Section~\ref{sec:partb} (Part B).
+
+\section{Setup 1: get the parts}
+You need \textbf{one rover and four anchors}. The four anchors are identical boards; the rover is the same board plus the motors and a gyroscope.
+
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{5.2cm}X@{}}
+\toprule
+Qty & Part & Notes\\ \midrule
+5 & ESP32-S3 + UWB (DW3000) board, Makerfabs MaUWB & 4 anchors and 1 rover. 2.4\,GHz WiFi, small OLED screen on the board, USB-C.\\
+4 & USB power for the anchors & Power bank or 5\,V adapter, at least 500\,mA each; anchors run all the time.\\
+4 & Stand, pole or tripod & Rigid, no metal near the antenna; all four at the same height (the program assumes 135\,cm).\\
+1 & 4-wheel (4WD) rover chassis & With 4 DC gear motors.\\
+1 & Motor driver & L298N or TB6612FNG (2 channels).\\
+1 & MPU6050 gyroscope board (GY-521) & Tells the rover which way it faces.\\
+4 & Li-ion cells, 3.7\,V & Joined in series (4S, 12.6 to 16.8\,V); proper charger; switch and fuse.\\
+1 & Buck converter (XY-3606 or similar) & Turns the battery voltage into 5\,V on a USB-A socket; input range 9 to 36\,V.\\
+1 set & Resistors 100\,k$\Omega$ and 20\,k$\Omega$, capacitor 100\,nF & The battery meter on the web page.\\
+1 & WiFi router & \textbf{2.4\,GHz} (the boards cannot use 5\,GHz).\\
+1 & Phone or laptop with a web browser & For the control page.\\
+1 & Tape measure, wires, tape or labels & Heights, checking the map, labelling A0 to A3.\\
+\bottomrule
+\end{tabularx}
+
+\begin{warn}
+Lithium cells can catch fire if shorted, damaged or charged wrongly. Use a proper charger, fit a fuse, and switch the battery \textbf{off} whenever you change the wiring.
+\end{warn}
+
+\section{Setup 2: download the code}
+All programs, wiring files and this manual are on the project's GitHub page.
+
+\subsection{Option A: no tools needed}
+\begin{enumerate}
+  \item Open the project page in a browser: \code{https://github.com/\textless your-username\textgreater/\textless repo-name\textgreater} (use the address of your own repository).
+  \item Click the green \textbf{Code} button, then \textbf{Download ZIP}.
+  \item Unzip the file to an easy place, for example \code{Documents/uwb-rover-navigation}.
+\end{enumerate}
+
+\subsection{Option B: with Git}
+Open a terminal (Command Prompt on Windows) and type:
+\begin{lstlisting}
+git clone https://github.com/<your-username>/<repo-name>.git
+cd <repo-name>
+\end{lstlisting}
+
+\subsection{What is inside}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\small}p{6.8cm}X@{}}
+\toprule
+\normalfont Folder or file & \textbf{What it is}\\ \midrule
+firmware/\allowbreak anchor/\allowbreak esp32s3\_\allowbreak anchor\_\allowbreak survey/\allowbreak  & The \textbf{anchor} program (\code{.ino} file). The same file is used for all four anchors.\\
+firmware/\allowbreak rover\_\allowbreak tag/\allowbreak esp32s3\_\allowbreak rover\_\allowbreak web\_\allowbreak autodetect\_\allowbreak IMU/\allowbreak  & The \textbf{rover} program (\code{.ino} file). It also contains the web page.\\
+scripts/install.bat, scripts/install.sh & One-click installer for Windows and for Linux/macOS (Section~\ref{sec:upload}).\\
+hardware/ & Wiring diagram, pin map, parts list, 3D-printable enclosure.\\
+docs/ & This manual (PDF and LaTeX source).\\
+\bottomrule
+\end{tabularx}
+
+An \code{.ino} file is an Arduino program. Keep each one \textbf{inside its own folder} with the same name (as downloaded); the Arduino software requires this.
+
+\checkmark\ \textbf{Check:} you can see the folders \code{firmware}, \code{scripts}, \code{hardware} and \code{docs}.
+
+% ---------------------------------------------------------------- wiring
+\section{Setup 3: wire the rover}\label{sec:wiring}
+The \textbf{four anchors need no wiring}: each is a board powered by USB. Only the \textbf{rover} is wired. Figure~\ref{fig:wiring} shows every connection, and Table~\ref{tab:pins} lists the pin numbers. The numbers are GPIO numbers of the ESP32-S3 (the pins you can wire to) and are the same as in the program.
+
+\begin{figure}[H]\centering
+\makebox[\linewidth][c]{\includegraphics[width=19.2cm]{figs/wiring.pdf}}
+\caption{Wiring diagram of the rover (circuit diagram). Red = power, black = ground, blue = digital signal, green = speed (PWM) signal, orange = gyroscope data. The OLED screen and the UWB chip are already on the board and need no wires. (Vector drawing: zoom in the PDF to read the small labels.)}\label{fig:wiring}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Pin map of the rover board.}\label{tab:pins}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.0cm}>{\centering\arraybackslash}p{2.2cm}X@{}}
+\toprule
+Signal & GPIO & Connects to\\ \midrule
+UWB UART RX / TX & 18 / 17 & on the board (AT commands and distance lines, 115200 baud)\\
+UWB module reset & 16 & on the board (kept high by the program)\\
+OLED SDA / SCL & 39 / 38 & on the board (SSD1306 screen, I2C address 0x3C)\\
+Gyro (MPU6050) SDA / SCL & 41 / 42 & gyro board (I2C address 0x68)\\
+Gyro AD0 & 40 & gyro board (the program drives it low)\\
+Left driver IN1 / IN2 / PWM & 5 / 6 / 7 & L298N: IN1 / IN2 / ENA; TB6612FNG: AIN1 / AIN2 / PWMA\\
+Right driver IN1 / IN2 / PWM & 8 / 9 / 10 & L298N: IN3 / IN4 / ENB; TB6612FNG: BIN1 / BIN2 / PWMB\\
+Battery voltage (ADC) & 4 & middle of the 100\,k / 20\,k divider (Step 4 below)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Wiring checklist}
+Do these in order, with the battery \textbf{switched off}.
+\begin{enumerate}
+  \item \textbf{Motor driver.} Connect the six signal wires of Table~\ref{tab:pins} (GPIO 5 to 10) to the driver. The two left wheels share one driver channel and the two right wheels share the other. Connect the driver's ground to the ESP32 ground.
+  \item \textbf{Gyroscope (MPU6050).} VCC to 3V3, GND to GND, SDA to GPIO\,41, SCL to GPIO\,42, AD0 to GPIO\,40. Fix it \textbf{flat, chip face up}, firmly, as far from the motors and motor wires as you can.
+  \item \textbf{Power.}
+  \begin{itemize}
+    \item Battery $+$ $\rightarrow$ switch and fuse $\rightarrow$ the motor-supply terminal of the driver (VM or 12\,V).
+    \item Battery $\rightarrow$ buck converter input; the buck converter's \textbf{USB-A} output $\rightarrow$ the USB port of the rover board (this board has no separate power pin).
+    \item \textbf{Measure 5\,V at the buck converter output with a meter before you plug it into the board.}
+  \end{itemize}
+  \item \textbf{Battery meter.} Pack $+$ $\rightarrow$ 100\,k$\Omega$ $\rightarrow$ middle point $\rightarrow$ 20\,k$\Omega$ $\rightarrow$ ground. Connect GPIO\,4 to the middle point and put the 100\,nF capacitor from the middle point to ground. Take pack $+$ \textbf{before} the buck converter. The pin must never see more than 3.3\,V.
+  \item \textbf{One common ground.} Battery $-$, buck converter ground, ESP32 ground, gyroscope ground and driver ground are all joined.
+\end{enumerate}
+
+\begin{note}
+The program expects a pack of \textbf{4 cells in series} for the battery percentage (\code{BATT\_CELLS 4}). For another pack size the number in the program has to be changed (see \code{hardware/PINOUT.md}). If you have different motor pins, change the six \code{M\_L\_IN1 \ldots{} M\_R\_PWM} lines at the top of the rover program.
+\end{note}
+
+\begin{warn}
+Do the first motor test with the \textbf{wheels off the ground}. A wrong wire to the driver can make the rover drive away at full speed.
+\end{warn}
+
+\checkmark\ \textbf{Check:} every wire matches Figure~\ref{fig:wiring}; the battery is still off; nothing touches the wheels.
+
+% ---------------------------------------------------------------- upload
+\section{Setup 4: put the programs on the boards}\label{sec:upload}
+You will load programs into \textbf{five boards}: anchors A0, A1, A2, A3 (same program, a different number each) and the rover. Connect \textbf{one board at a time} to your computer with a USB cable that carries data (some cables only charge).
+
+\subsection{Option A: one click (recommended)}
+\begin{enumerate}
+  \item \textbf{Windows:} open the folder \code{scripts} and double-click \code{install.bat}.\\
+        \textbf{Linux or macOS:} open a terminal in the repository folder and type \code{./scripts/install.sh}.
+  \item The first time, the script installs the helper program \code{arduino-cli}, the ESP32 board support and every library (internet needed; this takes several minutes).
+  \item It asks for your \textbf{WiFi name and password} (the 2.4\,GHz network that the boards and your phone will use). They go into a temporary copy only, never into the files in \code{firmware}.
+  \item When asked, plug in \textbf{anchor A0} and press Enter. The script compiles and uploads. Then unplug it, \textbf{stick a label ``A0''} on it, and do the same for A1, A2 and A3.
+  \item Last, it asks for the \textbf{rover} board. Put the rover on the floor, keep it still, and press Enter.
+\end{enumerate}
+Other modes: \code{install.bat tag} or \code{./scripts/install.sh tag} loads only the rover; \code{install.bat anchor 2} loads only anchor A2. A port name (for example \code{COM5} or \code{/dev/ttyACM0}) may be added at the end.
+
+\begin{note}
+The heights (135\,cm anchors, 10\,cm tag) are inside the rover program. If your set-up is different, use Option B for the rover, or change the two height numbers in the rover program before running the script (see below).
+\end{note}
+
+\subsection{Option B: Arduino IDE (by hand)}
+\textbf{B1. Install the tools (once)}
+\begin{enumerate}
+  \item Install \textbf{Arduino IDE 2.x} from arduino.cc.
+  \item Open \textit{File $\rightarrow$ Preferences}. In ``Additional boards manager URLs'' add\\
+        \code{https://espressif.github.io/arduino-esp32/package\_esp32\_index.json}
+  \item Open \textit{Tools $\rightarrow$ Board $\rightarrow$ Boards Manager}, search \textbf{esp32} and install \textbf{esp32 by Espressif Systems}.
+  \item Open \textit{Sketch $\rightarrow$ Include Library $\rightarrow$ Manage Libraries} and install the libraries below (search the exact name).
+\end{enumerate}
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{3.2cm}X@{}}
+\toprule
+Library (exact name) & Version & Used for\\ \midrule
+ESP Async WebServer (by ESP32Async) & latest & the web page\\
+Async TCP (by ESP32Async) & latest & network support for it\\
+ArduinoJson & 7.4.3 (any 7.x) & data between page and rover\\
+Adafruit GFX Library & 1.11.7 & small screen\\
+Adafruit BusIO & 1.14.4 & small screen\\
+Adafruit SSD1306 & 2.5.7 & small screen\\
+\bottomrule
+\end{tabularx}
+WiFi, Wire, ESPmDNS, HTTPClient and Preferences are part of the ESP32 package.
+
+\textbf{B2. Board settings (Tools menu)}
+\begin{itemize}
+  \item \textbf{Board:} ESP32S3 Dev Module.
+  \item \textbf{Port:} the port of the connected board (it appears when you plug the board in).
+  \item \textbf{USB CDC On Boot:} Enabled, only if the Serial Monitor stays empty and you want to read the board's messages.
+\end{itemize}
+
+\textbf{B3. Upload the four anchors}
+\begin{enumerate}
+  \item \textit{File $\rightarrow$ Open}, choose \code{firmware/\allowbreak anchor/\allowbreak esp32s3\_\allowbreak anchor\_\allowbreak survey/\allowbreak esp32s3\_\allowbreak anchor\_\allowbreak survey.ino}.
+  \item Edit these three lines near the top:
+\begin{lstlisting}
+#define ANCHOR_INDEX 0                 // 0, 1, 2 or 3: different for every anchor
+const char *ssid     = "YOUR_WIFI_SSID";       // your 2.4 GHz WiFi name
+const char *password = "YOUR_WIFI_PASSWORD";   // your WiFi password
+\end{lstlisting}
+  \item Click \textbf{Upload} (the arrow button) and wait for \textit{Done uploading}.
+  \item Unplug the board and stick a label \textbf{A0} on it.
+  \item Change \code{ANCHOR\_INDEX} to 1, upload to the next board, label it \textbf{A1}. Repeat with 2 (A2) and 3 (A3).
+\end{enumerate}
+
+\textbf{B4. Upload the rover}
+\begin{enumerate}
+  \item Open \code{firmware/\allowbreak rover\_\allowbreak tag/\allowbreak esp32s3\_\allowbreak rover\_\allowbreak web\_\allowbreak autodetect\_\allowbreak IMU/\allowbreak esp32s3\_\allowbreak rover\_\allowbreak web\_\allowbreak autodetect\_\allowbreak IMU.ino}.
+  \item Edit the \textbf{same two WiFi lines} (the same network as the anchors).
+  \item Check the two heights and change them to match your set-up (anchor height above the floor and the height of the UWB board on the rover, both in cm):
+\begin{lstlisting}
+const float ANCHOR_Z_CM   = 135.0f;   // anchor height above the floor (cm)
+const float TAG_HEIGHT_CM = 10.0f;    // rover UWB board height (cm)
+\end{lstlisting}
+  \item Put the rover on the floor, \textbf{keep it still}, and click \textbf{Upload}. Configuring the radio chip takes about 15 seconds after power-up; the rover's screen shows \say{Configuring UWB}.
+\end{enumerate}
+
+\begin{tip}
+\textbf{If the upload fails:} try another USB cable or port; hold the \textbf{BOOT} button, tap \textbf{RESET}, let go of BOOT, and upload again. On Windows, if no port appears, install the USB driver of the board's maker.
+\end{tip}
+
+\begin{tip}
+\textbf{Make it reliable:} in the router, give the five boards fixed addresses (``DHCP reservations''). Then type the anchors' addresses into \code{ANCHOR\_IP\_FALLBACK} in the rover program and the rover's address into \code{TAG\_IP\_FALLBACK} in the anchor program. Calibration then does not depend on name lookups (\code{.local}).
+\end{tip}
+
+\checkmark\ \textbf{Check:} every upload ended with \textit{Done uploading}; you have four labelled anchors and one rover.
+
+% ---------------------------------------------------------------- first power-up
+\section{Setup 5: first power-up check}\label{sec:firstcheck}
+\begin{enumerate}
+  \item \textbf{Anchors.} Plug each into power. After about 15 seconds the screen shows its name (for example \say{A0}), \say{6.8M} and \say{Total: 2}.
+  \item \textbf{Rover.} Switch the battery on and keep the rover \textbf{still for 2 seconds} (the gyroscope measures its zero then). The screen shows \say{Starting}, \say{Configuring UWB}, \say{Connecting to WiFi}, then \textbf{IDLE}, an \textbf{IP address} (like \code{192.168.1.50}) and \say{Anchors not set} (first time only).
+  \item \textbf{Page.} Open a browser and open web page using \code{http://uwbtag.local}. On some Android phones the name does not work, so you can also try obtaining \textbf{IP address} from the rover screen and use it, for example \code{http://192.168.1.50}.
+\end{enumerate}
+
+\checkmark\ \textbf{Check:} the page opens and says \say{Connected to Tag} in green (Figure~\ref{fig:first}). If not, see Section~\ref{sec:trouble}.
+
+\begin{figure}[H]\centering
+\pic{ui-start.jpg}{0.9\linewidth}{first screen}
+\caption{The first screen: empty map (the anchors are not calibrated yet) and the controls.}\label{fig:first}
+\end{figure}
+
+\subsection{Optional: read the board's messages (for debugging)}
+Connect the rover to a computer and open the Serial Monitor at \textbf{115200 baud} in the Arduino IDE. After start-up you should see lines like:
+\begin{lstlisting}
+I2C scan SDA=39 SCL=38: 0x3C        <- on-board screen found
+I2C scan SDA=41 SCL=42: 0x68        <- gyroscope found
+MPU6050: FOUND at 0x68
+WiFi connected. IP: 192.168.x.y
+\end{lstlisting}
+If the gyroscope line is missing, check its four wires (Section~\ref{sec:wiring}); the rover then falls back to a less accurate timed turn.
+
+\newpage
+\section{Quick card: running the rover (one page)}\label{sec:partb}
+\textbf{Part B starts here} (the everyday procedure).
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \tikzset{st/.style={draw=ink!70,rounded corners=4pt,fill=white,minimum width=5.0cm,minimum height=2.6cm,text width=4.7cm,align=center,font=\normalsize},
+          ar/.style={-{Stealth[length=2.5mm]},thick,ink!70}}
+ \node[st] (a) at (0,0) {\textbf{1 Place}\\[3pt]\small 4 anchors at the corners, same height, A0\,$\rightarrow$\,A3 counter-clockwise};
+ \node[st] (b) at (5.9,0) {\textbf{2 Power}\\[3pt]\small anchors first, wait 15\,s; then the rover, held still 2\,s};
+ \node[st] (c) at (11.8,0) {\textbf{3 Open}\\[3pt]\small open the web page using \code{http://uwbtag.local} in a browser};
+ \node[st] (d) at (0,-3.4) {\textbf{4 Calibrate}\\[3pt]\small \ui{Calibration}, then wait 1--2 minutes};
+ \node[st] (e) at (5.9,-3.4) {\textbf{5 Check}\\[3pt]\small carry the rover, red dot must follow; test drive once};
+ \node[st,draw=okc,fill=okc!8] (f) at (11.8,-3.4) {\textbf{6 Go}\\[3pt]\small click the map, then \ui{Set Destination \& Start}};
+ \draw[ar] (a)--(b); \draw[ar] (b)--(c); \draw[ar] (c.south) -- ++(0,-0.45) -| ($(d.north)+(0,0.45)$) -- (d.north);
+ \draw[ar] (d)--(e); \draw[ar] (e)--(f);
+\end{tikzpicture}}
+\caption{Six steps from an empty room to a driving rover.}
+\end{figure}
+
+\begin{goal}{Every time you drive}
+\chk Anchors powered and each showing its name on its screen.\\
+\chk Rover on the floor with at least \textbf{1 m of clear floor} on every side.\\
+\chk Phone/laptop on the \textbf{same WiFi}; page open; \say{Connected to Tag} is shown in green under the title.\\
+\chk Red dot on the map moves when you carry the rover; \textbf{Residual error} is green or orange.\\
+\chk Destination is \textbf{inside} the blue anchor outline.\\
+\chk A person beside the rover, ready to press \ui{Abort}.
+\end{goal}
+
+\begin{goal}{If something goes wrong}
+\textbf{Press \ui{Abort}} (or switch the rover battery off). Then read the red message and look it up in Section~\ref{sec:trouble}.
+\end{goal}
+
+\begin{goal}{Things to remember}
+\begin{itemize}
+  \item Anchors first, rover second. Shut down in the opposite order (rover, then anchors).
+  \item Keep the rover \textbf{still} for about 2 seconds after power-on: the gyroscope sets its zero then.
+  \item Do not stand between the rover and an anchor while it is measuring: a body blocks the radio.
+  \item Do not press \ui{Calibration} while the rover is driving.
+\end{itemize}
+\end{goal}
+
+% ============================================================ 3
+\newpage
+\section{Before you start}
+\subsection{What you need}
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.9cm}X@{}}
+\toprule
+\chk & Item\\ \midrule
+\chk & 4 anchor boards, each with its USB power (power bank or 5\,V adapter) and a stand, tripod or pole\\
+\chk & The rover with a charged battery pack, switch and fuse fitted\\
+\chk & A 2.4\,GHz WiFi router that all five boards can join (the name and password were put into the programs when they were loaded)\\
+\chk & A phone, tablet or laptop with a web browser, on the same WiFi\\
+\chk & A tape measure (for heights and for checking the map)\\
+\chk & A clear, flat floor, about $6\,\text{m}\times4\,\text{m}$ for the first try, with 1 m free around the driving area\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Choose the area}
+\begin{itemize}
+  \item Any four-sided shape works, but a \textbf{rectangle} gives the best accuracy. The anchors should \textbf{surround} the area where the rover will drive.
+  \item Keep the anchor \textbf{antennas free} of metal, walls right behind them, screens and people.
+  \item Keep a clear view (line of sight) between the rover and each anchor.
+\end{itemize}
+
+\subsection{Measure two heights}
+The radio measures distance through the air, slightly slanted if the anchors are higher than the rover. The system corrects this if you tell it the heights.
+\begin{enumerate}
+  \item \textbf{Anchor height}: from the floor to the middle of an anchor (same for all four if possible).
+  \item \textbf{Tag height}: from the floor to the UWB board on the rover.
+\end{enumerate}
+The programs assume \textbf{anchors at 135\,cm and tag at 10\,cm}. If yours are different, follow the note in Section~\ref{sec:heights}.
+
+\begin{warn}
+\begin{itemize}
+  \item First test of the motors: lift the rover so the \textbf{wheels are off the ground}, or hold it.
+  \item Switch the battery \textbf{off} while connecting it. Never short the battery. Charge lithium cells only with a proper charger.
+  \item Keep hands, hair and cables away from the wheels.
+\end{itemize}
+\end{warn}
+
+% ============================================================ 4
+\section{Step 1: place and power the anchors}
+\subsection{Place the anchors}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  \fill[soft] (0,0) rectangle (8,5);
+  \draw[ink,thick] (0,0) rectangle (8,5);
+  \foreach \n/\x/\y/\l in {A0/0/0/{A0 (origin)},A1/8/0/{A1},A2/8/5/{A2},A3/0/5/{A3}}{
+    \node[draw=accent,fill=accent!20,rounded corners=2pt,minimum size=0.8cm,font=\bfseries\small] at (\x,\y) {\n};}
+  \draw[->,thick,okc] (0.9,-0.9) -- (7.1,-0.9) node[midway,below,font=\small,text=okc]{+X};
+  \draw[->,thick,okc] (-0.9,0.9) -- (-0.9,4.1) node[midway,left,font=\small,text=okc]{+Y};
+  \node[draw=warnc,fill=yellow!35,rounded corners=2pt,font=\small] (r) at (3.3,2.2) {Rover};
+  \draw[dashed,gray] (r) -- (0,0); \draw[dashed,gray] (r) -- (8,0); \draw[dashed,gray] (r) -- (8,5); \draw[dashed,gray] (r) -- (0,5);
+  \draw[->,bend left=35,thick,badc] (1.6,1.1) to node[above left,font=\scriptsize,text=badc]{order} (1.6,3.9);
+  \node[font=\scriptsize,text=ink] at (5.6,3.0) {driving area};
+\end{tikzpicture}
+\caption{Layout seen from above. Number the anchors \textbf{counter-clockwise}: A0 (bottom-left), A1 (bottom-right), A2 (top-right), A3 (top-left). A0 is the origin of the map; the X axis points from A0 towards A1.}\label{fig:layout}
+\end{figure}
+
+\begin{enumerate}
+  \item Stand the four anchors on tripods or poles at the \textbf{corners} of the area, about the same height, antennas pointing into the area.
+  \item Make sure each anchor's screen label (A0, A1, A2, A3) matches its place in Figure~\ref{fig:layout}. The label on the screen is the board's number; it must be placed in that corner.
+  \item Do not worry about measuring the distances between anchors: the system measures them by itself in Step~4.
+\end{enumerate}
+
+\begin{tip}
+If your map later looks \textbf{mirrored} compared with the room, the anchors were not numbered counter-clockwise. Swap two neighbouring anchors or mirror the layout in the \ui{Manual} form.
+\end{tip}
+
+\subsection{Power the anchors}
+Plug each anchor into its power bank or adapter. Wait about \textbf{15 seconds}. Each anchor's screen should show its name (for example \say{A0}), \say{6.8M} and \say{Total: 2}. The \say{Total: 2} must be the same on every board.
+
+\section{Step 2: power on the rover and open the page}
+\subsection{Switch on the rover}
+\begin{enumerate}
+  \item Put the rover on the floor inside the anchor area, with 1 m free around it.
+  \item Switch the battery on and \textbf{do not move the rover for about 2 seconds}.
+  \item Watch the small screen on the rover. It shows in turn \say{Starting}, \say{Configuring UWB}, \say{Connecting to WiFi}, and then the state \textbf{IDLE} with an \textbf{IP address} (like \code{192.168.1.50}) and either \say{Anchors not set.} (first use) or the rover's X and Y in cm.
+\end{enumerate}
+\begin{note}
+If the screen says \say{WiFi NOT connected}, the rover could not join the network (wrong name or password, out of range, or a 5\,GHz-only network). See Section~\ref{sec:trouble}.
+\end{note}
+
+\subsection{Open the control page}
+\begin{enumerate}
+  \item Connect your phone or laptop to the \textbf{same WiFi} as the rover.
+  \item Open a browser and open web page using \code{http://uwbtag.local}. On some Android phones the name does not work, so you can also try obtaining \textbf{IP address} from the rover screen and use it, for example \code{http://192.168.1.50}.
+  \item The page opens straight on the control screen: the map on the left (empty until the anchors are calibrated) and the buttons on the right. Under the title \say{UWB Rover} it should say \say{Connected to Tag} in green. If it says \say{Disconnected from tag}, wait a few seconds: it reconnects by itself. The set-up steps are always available under \ui{? Help}.
+\end{enumerate}
+
+\begin{figure}[H]\centering
+\pic{ui-start.jpg}{\linewidth}{first screen}
+\caption{The page you see first, before the anchors are calibrated: empty map on the left, controls on the right. The battery symbol and charge are at the top right of the control panel.}
+\end{figure}
+
+\newpage
+\section{Step 3: know the screen}
+The page has the \textbf{map} on one side and a \textbf{control panel} on the other. On a phone they stack, map first.
+
+\subsection{Control panel}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Control & What it does\\ \midrule
+\ui{? Help} & Opens a help window with the set-up steps, the map symbols and the controls, in short form.\\
+\ui{Light mode} / \ui{Dark mode} & Switches the page colours. Your choice is remembered on this device.\\
+\ui{Restart tag} & Reboots the rover board (like its reset button). Motors stop at once. The page waits about 20 seconds and reloads itself. Saved layout and settings are kept. Not during a survey.\\
+\ui{Restart anchors} & Asks the four anchors to reboot themselves; they need about 20 seconds to come back. Refused during a survey or a drive.\\
+Battery symbol & Estimated charge of the rover's 4-cell pack. \textbf{--} means no reading. The value is held while the motors run and updates a moment after they stop.\\
+\ui{Calibration} & The anchors measure each other and work out their own positions (1--2 minutes). Recommended.\\
+\ui{Manual} & Opens a form where you type the anchor positions yourself.\\
+Destination X, Y & Where you want the rover to go, in \textbf{centimetres} from A0. Click the map to fill them in, or type.\\
+\ui{Set Destination \& Start} & Sends the destination and starts the drive at once (the Enter key does the same).\\
+\ui{Abort} & Cuts the motors immediately and returns the rover to IDLE. Always within reach.\\
+\ui{Setup \& Test Drive} & Opens the test-drive buttons and the rover settings (Step~6).\\
+\ui{Re-Survey Anchors} & A red box that appears only if the position looks wrong for a while (an anchor may have been bumped). Press it to measure the anchors again.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Map symbols}
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{0.49\linewidth}\centering\pic{ui-dest.jpg}{\linewidth}{map}\caption{Calibrated map; destination typed in (yellow cross).}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\centering\pic{ui-drive.jpg}{\linewidth}{map during a drive}\caption{Map during a drive to a destination.}\end{subfigure}
+\caption{The live map. Anchors are the blue squares, the rover is the red dot marked R.}
+\end{figure}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Symbol & Meaning\\ \midrule
+Blue squares & The four anchors, with their name and position in cm. The blue outline is the anchor area with each side length; dashed lines are the diagonals.\\
+\textcolor{badc}{\textbf{Red dot marked R}} & The rover. The fading dots behind it are its last 30 positions.\\
+Grey dashed lines & Live measured distance from the rover to each anchor.\\
+Red ring around the dot & The position had to be pulled back inside the safe area. Something is wrong with calibration or heights.\\
+Yellow cross in a circle & Destination preview with its X, Y values (where you clicked or typed).\\
+\textcolor{okc}{\textbf{Green circle}} & Active destination. The circle is the arrival tolerance; a dashed green line is the planned path.\\
+White arrow & The way the rover faces.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Numbers under the map}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Reading & Meaning\\ \midrule
+Rover Tag Location & The live X and Y of the rover in cm.\\
+Residual error & How well the four distances agree. \textcolor{okc}{\textbf{Green}}: below 15\,cm, good. \textcolor{warnc}{\textbf{Orange}}: 15--40\,cm, usable. \textcolor{badc}{\textbf{Red}}: above 40\,cm, do not drive (blocked path, a wrong coordinate or a moved anchor).\\
+Detected Shape & Name of the anchor layout. Square or rectangle is best. A nearly straight line is rejected.\\
+Updates/sec, Last update & How fresh the position is. About 10 per second is normal.\\
+Side-length boxes (A0\,$\to$\,A1, \ldots) & Distances between neighbouring anchors. Compare with a tape measure.\\
+\bottomrule
+\end{tabularx}
+
+% ============================================================ calibrate
+\subsection{Built-in help and warnings}
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{0.49\linewidth}\centering\pic{ui-help.jpg}{\linewidth}{help window}\caption{\ui{? Help}: set-up steps, map symbols and controls.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\centering\pic{ui-suspect.jpg}{\linewidth}{red warning box}\caption{Red box: \say{an anchor may have moved}, with \ui{Re-Survey Anchors}.}\end{subfigure}
+\caption{The help window and the warning that appears when the position looks wrong for a while.}
+\end{figure}
+
+\newpage
+\section{Step 4: calibrate the anchors}\label{sec:calibrate}
+This tells the system where the anchors are.
+
+\subsection{Automatic calibration (recommended)}
+\begin{enumerate}
+  \item Make sure the rover is \textbf{standing still} and all four anchors show their names.
+  \item Press \ui{Calibration}. There is no further question: the window \say{Auto-detecting anchors} opens at once.
+  \item The window shows a progress ring with a percentage, the message \say{Starting survey\ldots}, the elapsed time and a pass counter (\say{Pass 1 of 3}). \ui{Cancel} stops it.
+  \item Wait \textbf{1 to 2 minutes}. The message changes: \say{Waiting on A0\ldots}, then A1, A2, A3, then \say{Solving}. Each anchor briefly turns into a second tag, measures the other three and reports back.
+  \item When it finishes, the \textbf{map opens by itself} with the four anchors and the blue outline.
+\end{enumerate}
+\begin{figure}[H]\centering
+\pic{ui-auto.jpg}{0.82\linewidth}{auto-calibration window}
+\caption{The auto-calibration window while the anchors are being measured.}
+\end{figure}
+\begin{tip}
+If one pass leaves a gap (an anchor did not answer), an amber box says \say{Reattempting} and the survey starts again from A0, up to 3 passes. Do not press anything: wait. If it fails, see Section~\ref{sec:trouble}.
+\end{tip}
+
+\subsection{Different heights? Set them first}\label{sec:heights}
+If your anchors are not at 135\,cm and the tag is not at 10\,cm, tell the system before calibrating:
+\begin{enumerate}
+  \item Press \ui{Manual}.
+  \item Type any rough X and Y for each anchor (a later survey replaces them).
+  \item Type each anchor's \textbf{Height Z} in cm and the \textbf{Tag height above floor} in cm. Leave \textbf{Cal Offset} at 0.
+  \item Press \ui{Apply Anchor Coordinates}. Then do the automatic calibration above. The survey changes only X and Y and keeps your heights.
+\end{enumerate}
+
+\subsection{Manual entry (only if you must)}
+Press \ui{Manual}. A form opens with one row per anchor (A0--A3) and the columns \textbf{X (cm)}, \textbf{Y (cm)}, \textbf{Height Z (cm)} and \textbf{Cal Offset (cm)}, and a box for the \textbf{Tag height above floor (cm)}. Type X and Y in cm measured from A0, the heights, leave Cal Offset at 0, then press \ui{Apply Anchor Coordinates} (or \ui{Cancel}).
+\begin{figure}[H]\centering
+\pic{ui-manual.jpg}{0.82\linewidth}{manual entry form}
+\caption{The manual entry form.}
+\end{figure}
+
+\subsection{Next day: saved layout}
+The layout is stored inside the rover. If the anchors have \textbf{not moved}, the map normally opens by itself after power-on, and you can skip this step. Calibrate again whenever you move an anchor.
+
+\begin{warn}
+Do \textbf{not} start a calibration while the rover is driving (it refuses). During a survey each anchor stops measuring for about 15--20 seconds. Calibrate only when needed.
+\end{warn}
+
+% ============================================================ check
+\section{Step 5: check the position}
+\begin{enumerate}
+  \item Compare the \textbf{side lengths} shown on the page with a tape measure. A difference of a few tens of centimetres is normal.
+  \item \textbf{Carry the rover} by hand to each corner and to the centre. The red dot must follow it, and \textbf{Residual error} should stay green or orange.
+  \item If distances are \textbf{always too long} by a similar amount, a calibration offset is needed (Section~\ref{sec:advanced}). For a first run, do not worry.
+\end{enumerate}
+\begin{tip}
+Updates/sec near 10 and a small residual mean the radio link is healthy. If the dot jumps around or the residual is red, move metal and people away from the anchors and check that each anchor has a clear view of the rover.
+\end{tip}
+
+\section{Step 6: test the motors}\label{sec:testdrive}
+Do this \textbf{once for a new rover} or after any wiring change. Wheels off the ground or someone holding the rover for the very first try.
+\begin{enumerate}
+  \item Press \ui{Setup \& Test Drive}. The test panel opens.
+  \item Press \ui{Forward} (time 1000\,ms). The rover must go \textbf{forward}.
+  \begin{itemize}
+    \item Goes backward: tick \textbf{Invert LEFT motor} and \textbf{Invert RIGHT motor}.
+    \item Turns instead of going straight: only one side is reversed; tick just that side.
+  \end{itemize}
+  \item Press \ui{Spin Left}. The rover must turn \textbf{counter-clockwise} seen from above.
+  \begin{itemize}
+    \item If not, tick \textbf{Swap LEFT/RIGHT sides}.
+  \end{itemize}
+  \item Set the numbers (typical start values in brackets):
+  \begin{itemize}
+    \item \textbf{Drive speed} (180) and \textbf{Turn speed} (200), range 60--255. Higher is faster; too low and the wheels hum without moving.
+    \item \textbf{Turn rate} (degrees per second): press \ui{Spin Left} with 1000\,ms, measure the angle it turned and type that number.
+    \item \textbf{Arrival tolerance} (25\,cm): how close counts as ``arrived''. Do not go below about 15--25\,cm: the position noise is about that size and the rover would circle the target.
+  \end{itemize}
+  \item Press \ui{Save Settings}. The values are stored in the rover and kept after a restart.
+  \item Press \ui{Back} to return to the map.
+\end{enumerate}
+\begin{figure}[H]\centering
+\pic{ui-tune.jpg}{0.82\linewidth}{test drive and settings}
+\caption{The test-drive panel: \ui{Back} and \ui{Abort} at the top, the four test buttons, then the rover settings and \ui{Save Settings}.}
+\end{figure}
+
+% ============================================================ run
+\newpage
+\section{Step 7: send the rover to a point}
+\begin{enumerate}
+  \item Make sure the red dot is on the map and the rover has 1 m of clear floor around it.
+  \item \textbf{Click on the map} where you want the rover to go. A yellow cross appears and the X/Y boxes fill in. (You can also type X and Y in cm.) The point must be \textbf{inside the blue outline}.
+  \item Press \ui{Set Destination \& Start} (or Enter). The rover starts at once.
+  \item Watch the \textbf{Rover:} status line and the green circle. Be ready to press \ui{Abort}.
+  \item When the status says \textbf{ARRIVED}, the rover has stopped inside the circle.
+\end{enumerate}
+
+\begin{figure}[H]\centering
+\resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}[>=Stealth]
+ \tikzset{s/.style={draw=ink!70,rounded corners=3pt,fill=white,minimum width=2.3cm,minimum height=0.9cm,font=\footnotesize\bfseries,align=center}}
+ \node[s] (i) at (0,0) {IDLE};
+ \node[s] (p) at (3,0) {PROBING};
+ \node[s] (t) at (6,0) {TURNING};
+ \node[s] (e) at (9,0) {SETTLING};
+ \node[s] (d) at (12,0) {DRIVING};
+ \node[s,draw=okc,fill=okc!10] (a) at (15,0) {ARRIVED};
+ \node[s,draw=badc,fill=badc!8] (f) at (7.5,-1.9) {FAILED + message};
+ \foreach \u/\v in {i/p,p/t,t/e,e/d,d/a}{\draw[->,thick] (\u) -- (\v);}
+ \draw[->,dashed,badc] (p) -- (f); \draw[->,dashed,badc] (t) -- (f); \draw[->,dashed,badc] (d) -- (f);
+ \node[font=\scriptsize,text=gray] at (3,0.9) {only if heading unknown};
+\end{tikzpicture}}
+\caption{What the rover does after you press start. Any state can end in FAILED if the rover stops for safety.}
+\end{figure}
+
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.2cm}X@{}}
+\toprule
+Status & What it means / what you do\\ \midrule
+IDLE & Waiting for a destination.\\
+PROBING & Driving about 50\,cm straight to learn which way it points. Needs 50\,cm of free floor ahead. Only done when the direction is not yet known.\\
+TURNING / SETTLING & Spinning to face the target, then a short pause.\\
+VERIFYING TURN & Only without a gyroscope: a 20\,cm drive to check the new direction.\\
+DRIVING & Moving toward the target. The distance left is shown on the rover screen and on the page. It slows down in the last metre.\\
+ARRIVED & Inside the arrival tolerance. It stops.\\
+FAILED + message & Stopped for safety. Read the message and see Section~\ref{sec:trouble}.\\
+\bottomrule
+\end{tabularx}
+
+\begin{figure}[H]\centering
+\pic{ui-arrived.jpg}{0.82\linewidth}{arrived}
+\caption{End of a successful drive: the status line turns green and shows ARRIVED, the target and the distance left.}
+\end{figure}
+
+\subsection{Stopping}
+\begin{itemize}
+  \item \ui{Abort} (on the map page or the test-drive panel) stops the motors at once.
+  \item The rover also stops \textbf{by itself} if it loses position data for 1 second, or if one drive takes longer than 3 minutes.
+  \item The battery switch is the final emergency stop.
+\end{itemize}
+
+\section{Step 8: shut down}
+\begin{enumerate}
+  \item Press \ui{Abort} if the rover is not idle.
+  \item Switch the \textbf{rover battery off} first.
+  \item Unplug the anchors.
+  \item Charge the rover battery if it is low (battery symbol on the page).
+\end{enumerate}
+
+\section{Step 9: everyday use (second run onwards)}
+\begin{enumerate}
+  \item Power the \textbf{anchors}, wait 15 seconds.
+  \item Place the rover on the floor, switch on, keep still for 2 seconds.
+  \item Open the IP address shown on the rover screen. If the anchors have not moved, the map is already there.
+  \item Carry the rover a few steps: the dot follows and the residual is green or orange.
+  \item Click the map, press \ui{Set Destination \& Start}.
+\end{enumerate}
+\textbf{After bumping or moving an anchor:} press \ui{Abort}, then \ui{Re-Survey Anchors} (red box) or \ui{Calibration}.
+
+% ============================================================ trouble
+\newpage
+\section{If something does not work}\label{sec:trouble}
+Work from the top: first power and WiFi, then the radio, then the motors. Change one thing at a time.
+
+\subsection{Messages that stop a drive}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}X@{}}
+\toprule
+Message on the page & What to do\\ \midrule
+\say{No UWB position yet} & The rover has no position. Check the dot on the map moves when you carry the rover; check all four anchors are powered.\\
+\say{Lost UWB position - stopped} & No position for 1 second. Clear the line of sight to the anchors, reduce WiFi load, check anchors.\\
+\say{Mission timeout - stopped} & One drive took over 3 minutes. Check the tolerance is not too small, then try a closer point.\\
+\say{Rover did not move - check motors/battery} & It could not start the first 50\,cm. Check the battery charge and the switch, raise \textbf{Drive speed}, check the motor wires.\\
+\say{Turn did not finish - check turnSpeed / gyro} & Raise \textbf{Turn speed}; keep the rover still during power-on so the gyroscope zeroes.\\
+\say{Turning the wrong way - check IMU\_YAW\_SIGN} & First tick \textbf{Swap LEFT/RIGHT sides}. If it still turns the wrong way, the gyroscope sign in the program (\code{IMU\_YAW\_SIGN}) must be changed from 1 to $-1$ and the rover reloaded.\\
+\say{Rover didn't move after turn - check torque/turnSpeed} & Raise \textbf{Turn speed} or use a fresher battery.\\
+\say{Destination is outside the anchor area} & Click a point inside the blue outline.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Calibration messages}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}X@{}}
+\toprule
+Message & What to do\\ \midrule
+\say{Ak did not respond after 3 tries - check it is powered and on WiFi} & Power-cycle that anchor (unplug, plug in, wait 15\,s) and look at its screen. Try again.\\
+\say{Survey failed \ldots{} not enough anchors reported in} & The boards could not talk to each other over WiFi. Make sure all four anchors have joined the same WiFi, wait a minute and retry. If it keeps happening, ask the maintainer to give the boards fixed IP addresses.\\
+\say{survey in progress - wait for it to finish} & A calibration is already running. Wait.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Common problems}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}X@{}}
+\toprule
+What you see & Likely cause and fix\\ \midrule
+Page does not open & Phone is on another WiFi or on a 5\,GHz-only network. Use the \textbf{IP number} from the rover screen, not the name. The rover and phone must share a 2.4\,GHz network.\\
+Rover screen: \say{WiFi NOT connected} & Wrong WiFi name or password in the program, hidden or 5\,GHz network, or out of range. The program has to be reloaded with the right details.\\
+Rover screen: \say{No signal}, map empty & No distances arriving. Power all four anchors, wait 15 seconds, keep antennas unblocked. All boards must have the same \code{UWB\_TAG\_COUNT} (2) in their programs.\\
+Only 2--3 distances present & One anchor is off or asleep. Power-cycle it. Fewer than 3 valid distances give no position.\\
+Dot jumps or sits outside the outline; red ring & Heights not entered or wrong, bad calibration, or the rover is very close to an anchor. Check Section~\ref{sec:heights}.\\
+Residual red (above 40\,cm) & Something blocks the radio, an anchor moved, or a wrong coordinate. Clear the view, then \ui{Re-Survey Anchors}.\\
+Map mirrored compared with the room & Anchors not numbered counter-clockwise (Figure~\ref{fig:layout}).\\
+Side lengths always too long by a similar amount & Fixed bias. See Section~\ref{sec:advanced}.\\
+Rover does nothing on Forward & Battery low or switched off, motor wires, \textbf{Drive speed} too low.\\
+Forward goes backward or in circles & Use \textbf{Invert LEFT/RIGHT motor} and \textbf{Swap LEFT/RIGHT sides} (Section~\ref{sec:testdrive}).\\
+Rover stalls or hums in turns & Speed too low for the floor, or battery weak. Raise \textbf{Turn speed}; use a charged pack.\\
+Overshoots the target & Lower \textbf{Drive speed} or raise \textbf{Arrival tolerance}.\\
+Never reaches the target, circles it & \textbf{Arrival tolerance} below the position noise. Raise to 15--25\,cm or more.\\
+Settings are gone after restart & \ui{Save Settings} was not pressed (rover settings), or \ui{Apply Anchor Coordinates} was not pressed (manual layout).\\
+Board resets or blinks out while driving & Voltage dips when the motors start. Check the 5\,V supply and the battery; a short, good USB cable helps.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Last resort}
+\begin{itemize}
+  \item \ui{Restart tag} reboots the rover (about 20 seconds); \ui{Restart anchors} reboots the four anchors.
+  \item Switch everything off, wait 10 seconds, power the anchors first, then the rover.
+  \item If the serial window of a computer is connected to a board, switch off its DTR/RTS lines, otherwise the board may be held in reset.
+\end{itemize}
+
+% ============================================================ advanced
+\section{Optional: improve accuracy}\label{sec:advanced}
+You do not need this for a first run.
+\begin{itemize}
+  \item \textbf{Per-anchor offset (Cal Offset).} Put the rover at a tape-measured distance from one anchor, same height, clear view. Note the distance the page shows for that anchor. Enter (shown $-$ true) as that anchor's \textbf{Cal Offset} in the \ui{Manual} form and press Apply. Repeat for each anchor.
+  \item \textbf{Survey offset.} If the \emph{side lengths} between anchors are always too long by a similar amount, the program constant \code{ANCHOR\_SURVEY\_OFFSET\_CM} (default 25) can be adjusted: new value = old value $+$ (reported $-$ true). The rover has to be reloaded afterwards.
+  \item \textbf{Battery reading.} If the battery percentage disagrees with a multimeter, the constant \code{BATT\_CAL} can be trimmed.
+\end{itemize}
+
+% ============================================================ rules
+\section{Do's and don'ts}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+\toprule
+\textcolor{okc}{\textbf{Do}} & \textcolor{badc}{\textbf{Don't}}\\ \midrule
+Keep 1\,m of clear floor around the rover & Leave the rover driving unattended\\
+Keep \ui{Abort} or the battery switch within reach & Drive with a red residual or a red ring on the map\\
+Power the anchors before the rover & Stand between the rover and an anchor while it measures\\
+Keep the rover still for 2\,s at power-on & Calibrate while the rover is moving\\
+Click destinations inside the blue outline & Click destinations outside the anchor area\\
+Check the red dot follows you before every drive & Pick a tolerance smaller than 15\,cm\\
+Charge the battery with a proper charger & Short the battery or leave it plugged in unattended\\
+\bottomrule
+\end{tabularx}
+
+\section{Words used in this manual}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.3cm}X@{}}
+\toprule
+Word & Plain meaning\\ \midrule
+Anchor & A fixed box (A0--A3) the rover measures its distance to.\\
+Tag & The UWB board on the rover; it is the thing being located.\\
+UWB & Ultra-wideband, a radio that measures distance very accurately by timing.\\
+Residual & How much the four measured distances disagree. Small is good.\\
+Survey / calibration & The anchors measure each other so the system learns the layout.\\
+Heading & The direction the rover faces.\\
+IP address & The number you type in the browser to reach the rover (like \code{192.168.1.50}).\\
+Tolerance & How close to the target counts as arrived.\\
+\bottomrule
+\end{tabularx}
+
+\end{document}
