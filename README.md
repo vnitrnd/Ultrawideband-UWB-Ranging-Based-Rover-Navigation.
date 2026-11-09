@@ -182,7 +182,7 @@ If a step fails, use Option B (it is the same thing done by hand).
 
 1. **Anchors:** plug each into power (power bank or adapter). After about 15 seconds its screen shows its name (e.g. `A0`) and `Total: 2`.
 2. **Rover:** switch the battery on and keep the rover **still for 2 seconds** (the gyro measures its zero then). The small screen shows `Starting`, `Configuring UWB`, `Connecting to WiFi`, then **IDLE**, an **IP address** (like `192.168.1.50`) and `Anchors not set` the first time.
-3. On a phone or laptop on the **same WiFi**, open a browser and type that IP address (`http://192.168.1.50`). You can also try `http://uwbtag.local` (does not work on many Android phones).
+3. On a phone or laptop on the **same WiFi**, open a browser and type `http://uwbtag.local`. You can also try with IP address (`http://192.168.1.__`). (if the former one does not work on any phone).
 
 <p align="center"><img src="images/ui-start.jpg" width="75%"></p>
 
