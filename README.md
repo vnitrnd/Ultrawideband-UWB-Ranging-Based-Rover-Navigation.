@@ -16,13 +16,6 @@ https://github.com/user-attachments/assets/4bf764b6-b0f0-4dce-bab4-6fbaf618586c
 [Watch the demo video](https://github.com/vnitrnd/Ultrawideband-UWB-Ranging-Based-Rover-Navigation./releases/download/v1.0/Demo.Video.mp4)
 
 
-
-* **Hardware:** 5 × ESP32-S3 + DW3000 UWB boards (1 rover "tag" + 4 anchors), MPU6050 gyro, motor driver, 4WD chassis.
-* **Software:** two Arduino sketches (anchor and rover). The rover hosts the web page by itself.
-* **You will need:** about 2 to 3 hours the first time, a computer, a USB data cable and basic soldering or jumper wires.
-
-> New to this? Follow Steps 1 to 6 in order. Every step has a check at the end so you know it worked.
-
 ## Contents
 1. [What is in this repository](#what-is-in-this-repository)
 2. [Step 1: Get the parts](#step-1-get-the-parts)
@@ -33,6 +26,13 @@ https://github.com/user-attachments/assets/4bf764b6-b0f0-4dce-bab4-6fbaf618586c
 7. [Step 6: Set up the room and drive](#step-6-set-up-the-room-and-drive)
 8. [If something goes wrong](#if-something-goes-wrong)
 9. [Good to know](#good-to-know)
+
+
+* **Hardware:** 5 × ESP32-S3 + DW3000 UWB boards (1 rover "tag" + 4 anchors), MPU6050 gyro, motor driver, 4WD chassis.
+* **Software:** two Arduino sketches (anchor and rover). The rover hosts the web page by itself.
+* **You will need:** about 2 to 3 hours the first time, a computer, a USB data cable and basic soldering or jumper wires.
+
+> New to this? Follow Steps 1 to 6 in order. Every step has a check at the end so you know it worked.
 
 ## What is in this repository
 
@@ -184,7 +184,7 @@ If a step fails, use Option B (it is the same thing done by hand).
 
 1. **Anchors:** plug each into power (power bank or adapter). After about 15 seconds its screen shows its name (e.g. `A0`) and `Total: 2`.
 2. **Rover:** switch the battery on and keep the rover **still for 2 seconds** (the gyro measures its zero then). The small screen shows `Starting`, `Configuring UWB`, `Connecting to WiFi`, then **IDLE**, an **IP address** (like `192.168.1.50`) and `Anchors not set` the first time.
-3. On a phone or laptop on the **same WiFi**, open a browser and type that IP address (`http://192.168.1.50`). You can also try `http://uwbtag.local` (does not work on many Android phones).
+3. On a phone or laptop on the **same WiFi**, open a browser and type `http://uwbtag.local`. You can also try with IP address (`http://192.168.1.__`). (if the former one does not work on any phone).
 
 <p align="center"><img src="images/ui-start.jpg" width="80%"></p>
 
