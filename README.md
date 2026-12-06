@@ -13,6 +13,9 @@ Four fixed **anchor** boards around the room measure their distance to the rover
 https://github.com/user-attachments/assets/4bf764b6-b0f0-4dce-bab4-6fbaf618586c
 
 
+[Watch the demo video](https://github.com/vnitrnd/Ultrawideband-UWB-Ranging-Based-Rover-Navigation./releases/download/v1.0/Demo.Video.mp4)
+
+
 
 * **Hardware:** 5 × ESP32-S3 + DW3000 UWB boards (1 rover "tag" + 4 anchors), MPU6050 gyro, motor driver, 4WD chassis.
 * **Software:** two Arduino sketches (anchor and rover). The rover hosts the web page by itself.
